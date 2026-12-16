@@ -4,11 +4,10 @@
 
 **A production-grade, test-driven multi-agent software development system with self-healing feedback loops.**
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
-[![CI Status](https://img.shields.io/badge/CI-passing-brightgreen.svg)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Architecture: Multi--Agent](https://img.shields.io/badge/Architecture-ReAct%20State%20Graph-orange.svg)]()
+[![CI workflow status](https://github.com/tahadeab-ai/Multi-Agent-Researcher-and-Coder/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab-ai/Multi-Agent-Researcher-and-Coder/actions/workflows/ci.yml)
+[MIT license](LICENSE)
+
+[Python 3.10+](pyproject.toml) · [Ruff](pyproject.toml) · [Multi-agent graph](src/graph.py)
 
 </div>
 
