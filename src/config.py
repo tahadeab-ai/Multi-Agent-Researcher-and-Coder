@@ -49,6 +49,42 @@ class Settings(BaseSettings):
         le=300,
         description="Timeout in seconds for sandboxed subprocess execution",
     )
+    sandbox_mode: Literal["local", "docker"] = Field(
+        default="local",
+        description=(
+            "Code execution sandbox mode: 'docker' for true container isolation, "
+            "or 'local' for host subprocess with path/env guards (not an OS-level sandbox)"
+        ),
+    )
+    docker_image: str = Field(
+        default="python:3.11-slim",
+        description="Docker image used when sandbox_mode='docker'",
+    )
+    sandbox_memory_limit_mb: int = Field(
+        default=512,
+        ge=64,
+        description="Memory limit in MB for sandboxed execution",
+    )
+    sandbox_cpu_limit: float = Field(
+        default=1.0,
+        ge=0.1,
+        description="CPU core limit for Docker sandbox execution",
+    )
+    sandbox_cpu_seconds: int = Field(
+        default=30,
+        ge=1,
+        description="CPU time limit in seconds for POSIX rlimit",
+    )
+    sandbox_file_size_limit_mb: int = Field(
+        default=50,
+        ge=1,
+        description="Max file size in MB for POSIX rlimit",
+    )
+    sandbox_pids_limit: int = Field(
+        default=64,
+        ge=8,
+        description="Max PIDs/processes for sandboxed execution",
+    )
     llm_timeout_seconds: float = Field(
         default=60.0,
         ge=1.0,
