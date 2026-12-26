@@ -18,14 +18,14 @@ from src.tools.shell_tools import (
 
 def test_redact_secrets_patterns() -> None:
     sample = (
-        "openai=sk-proj1234567890abcdef "
+        "openai=sk-test-DUMMY-0000000000 "
         "gh=ghp_1234567890abcdef123456 "
         "hf=hf_abcdef1234567890 "
         "auth='Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig' "
         "OPENAI_API_KEY=supersecretvalue123"
     )
     redacted = redact_secrets(sample)
-    assert "sk-proj1234567890abcdef" not in redacted
+    assert "sk-test-DUMMY-0000000000" not in redacted
     assert "ghp_1234567890abcdef123456" not in redacted
     assert "hf_abcdef1234567890" not in redacted
     assert "eyJhbGciOiJIUzI1NiJ9.payload.sig" not in redacted
